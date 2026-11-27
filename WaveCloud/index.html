@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FF5500" />
+  <meta name="description" content="WaveCloud — Hệ thống quản lý thư viện nhạc R&B và Pop Việt Nam phong cách SoundCloud." />
+  <title>WaveCloud — Thư viện Nhạc R&amp;B &amp; Pop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Bộ điều khiển lọc thể loại R&B & Pop thuần HTML/CSS -->
+  <input class="sr-radio" type="radio" name="genre" id="filter-all" checked />
+  <input class="sr-radio" type="radio" name="genre" id="filter-rnb" />
+  <input class="sr-radio" type="radio" name="genre" id="filter-pop" />
+
+  <div class="app">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">☁</span>
+            <span class="brand-text">Wave<strong>Cloud</strong></span>
+          </a>
+
+          <nav class="main-nav" aria-label="Điều hướng chính">
+            <a class="nav-link active" href="#home">Khám phá</a>
+            <a class="nav-link" href="#library">Luồng phát (05)</a>
+            <a class="nav-link" href="#playlist">Hàng đợi</a>
+            <a class="nav-link" href="#add-song">Tải lên Track</a>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <span class="workspace-badge">R&amp;B &amp; Pop Playlist</span>
+          <a class="btn btn-orange btn-sm" href="#add-song">+ Thêm bài mới</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container" id="home">
+      <!-- HERO BANNER -->
+      <section class="hero" aria-label="Gợi ý nổi bật hôm nay">
+        <div class="hero-content">
+          <span class="chip">WAVECLOUD CURATED · R&amp;B &amp; V-POP</span>
+          <h1>Giai điệu R&amp;B &amp; Pop đầy cảm xúc mỗi ngày.</h1>
+          <p>
+            Bộ sưu tập tuyển chọn những bản R&amp;B mượt mà và Indie Pop hiện đại từ VSTRA, DAQUIN, sixtyuptown, Lu và Dangrangto. Lọc nhanh theo thể loại, theo dõi lời bài hát và nghe trực tiếp.
+          </p>
+          <div class="hero-buttons">
+            <a class="btn btn-orange" href="#song-ai-ngoai-anh">▶ Phát ngay Track #01</a>
+            <a class="btn btn-dark-outline" href="#library">Duyệt toàn bộ thư viện</a>
+          </div>
+        </div>
+
+        <div class="hero-spotlight" aria-hidden="true">
+          <div class="spotlight-card">
+            <div class="spotlight-top">
+              <span class="play-circle">▶</span>
+              <div>
+                <span class="spotlight-artist">VSTRA · #R&amp;B</span>
+                <strong>Ai Ngoài Anh</strong>
+              </div>
+            </div>
+            <div class="waveform waveform-hero">
+              <span style="height:35%"></span><span style="height:65%"></span><span style="height:90%"></span>
+              <span style="height:50%"></span><span style="height:80%"></span><span style="height:100%"></span>
+              <span style="height:70%"></span><span style="height:45%"></span><span style="height:85%"></span>
+              <span style="height:60%"></span><span style="height:95%"></span><span style="height:40%"></span>
+              <span style="height:75%"></span><span style="height:55%"></span><span style="height:88%"></span>
+              <span style="height:30%"></span><span style="height:68%"></span><span style="height:52%"></span>
+            </div>
+            <div class="spotlight-meta">
+              <span>Contemporary R&amp;B</span>
+              <span>Offline Audio</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- THỐNG KÊ THƯ VIỆN -->
+      <section class="stats" aria-label="Thống kê kho nhạc">
+        <div class="stat">
+          <b>05</b>
+          <span>Tracks trong danh sách</span>
+        </div>
+        <div class="stat">
+          <b>02</b>
+          <span>Thể loại chính (R&amp;B &amp; Pop)</span>
+        </div>
+        <div class="stat">
+          <b>05</b>
+          <span>Nghệ sĩ Indie / V-Pop</span>
+        </div>
+        <div class="stat">
+          <b>100%</b>
+          <span>HTML5 Native Audio</span>
+        </div>
+      </section>
+
+      <!-- BỐ CỤC 2 CỘT BẤT ĐỐI XỨNG -->
+      <div class="stream-workspace">
+        <!-- CỘT TRÁI: BỘ LỌC & DANH SÁCH BÀI HÁT -->
+        <section class="stream-main" id="library" aria-label="Danh sách luồng phát">
+          <div class="section-header">
+            <div>
+              <h2>Luồng phát R&amp;B &amp; Pop (Stream)</h2>
+              <p class="section-sub">Lọc nhanh giữa hai dòng nhạc R&amp;B và Pop bằng bộ chọn CSS</p>
+            </div>
+
+            <div class="filters" role="group" aria-label="Bộ lọc thể loại âm nhạc">
+              <label for="filter-all">Tất cả (05)</label>
+              <label for="filter-rnb">#R&amp;B</label>
+              <label for="filter-pop">#Pop</label>
+            </div>
+          </div>
+
+          <div class="track-list">
+            <!-- TRACK 01: AI NGOÀI ANH - VSTRA -->
+            <article class="song" data-genre="rnb" id="song-ai-ngoai-anh">
+              <div class="song-cover-wrap">
+                <img class="song-image" src="assets/covers/cover-01.svg" alt="Ảnh bìa Ai Ngoài Anh - VSTRA" loading="lazy" />
+                <span class="track-index">01</span>
+              </div>
+
+              <div class="song-body">
+                <div class="song-header">
+                  <div class="song-title-group">
+                    <span class="play-badge" aria-hidden="true">▶</span>
+                    <div>
+                      <p class="artist">VSTRA (prod. Kris D)</p>
+                      <h3>Ai Ngoài Anh</h3>
+                    </div>
+                  </div>
+                  <div class="song-meta">
+                    <span class="tag">#R&amp;B</span>
+                    <span class="duration">03:24 · 2023</span>
+                  </div>
+                </div>
+
+                <div class="waveform" aria-hidden="true">
+                  <span class="played" style="height:40%"></span><span class="played" style="height:75%"></span>
+                  <span class="played" style="height:55%"></span><span class="played" style="height:95%"></span>
+                  <span class="played" style="height:65%"></span><span class="played" style="height:85%"></span>
+                  <span style="height:45%"></span><span style="height:90%"></span>
+                  <span style="height:60%"></span><span style="height:100%"></span>
+                  <span style="height:50%"></span><span style="height:70%"></span>
+                  <span style="height:80%"></span><span style="height:35%"></span>
+                  <span style="height:65%"></span><span style="height:88%"></span>
+                  <span style="height:52%"></span><span style="height:74%"></span>
+                  <span style="height:42%"></span><span style="height:60%"></span>
+                </div>
+
+                <audio controls preload="metadata" aria-label="Phát bài Ai Ngoài Anh - VSTRA">
+                  <source src="assets/audio/track-01.wav" type="audio/wav" />
+                  Trình duyệt của bạn không hỗ trợ phát thẻ audio HTML5.
+                </audio>
+
+                <details>
+                  <summary>Thông tin chi tiết &amp; Lời bài hát (Lyrics)</summary>
+                  <div class="details-body">
+                    <dl class="data-list">
+                      <dt>Ca sĩ / Sáng tác</dt><dd>VSTRA</dd>
+                      <dt>Producer</dt><dd>Kris D (90Degree)</dd>
+                      <dt>Thể loại</dt><dd>Contemporary R&amp;B / Soul</dd>
+                    </dl>
+                    <div class="lyrics">
+                      [Verse 1]<br />
+                      Em mong anh chưa ngủ dậy, còn đang loay hoay giờ này<br />
+                      Từ ngữ không sao tả được cảm xúc của em lúc này<br />
+                      Là em bối rối, sợ mình nóng vội<br />
+                      Em đang ngăn tay mình, không cho nói rằng lỡ thích anh mất rồi...<br /><br />
+                      [Chorus]<br />
+                      Không yêu ai khác ngoài anh! Say mê ai ngoài anh!<br />
+                      Thơm lên đôi mắt của anh! Chỉ thích anh, và anh, anh và anh, mỗi mình anh<br />
+                      Không yêu ai khác ngoài anh! Say mê ai ngoài anh!<br />
+                      Thơm lên tất cả của anh! Chỉ thích em là của anh...
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- TRACK 02: HÀ NỘI ĐỪNG ĐÔNG - DAQUIN -->
+            <article class="song" data-genre="pop" id="song-ha-noi-dung-dong">
+              <div class="song-cover-wrap">
+                <img class="song-image" src="assets/covers/cover-02.svg" alt="Ảnh bìa Hà Nội Đừng Đông - DAQUIN" loading="lazy" />
+                <span class="track-index">02</span>
+              </div>
+
+              <div class="song-body">
+                <div class="song-header">
+                  <div class="song-title-group">
+                    <span class="play-badge" aria-hidden="true">▶</span>
+                    <div>
+                      <p class="artist">DAQUIN</p>
+                      <h3>Hà Nội Đừng Đông</h3>
+                    </div>
+                  </div>
+                  <div class="song-meta">
+                    <span class="tag">#Pop</span>
+                    <span class="duration">03:42 · 2024</span>
+                  </div>
+                </div>
+
+                <div class="waveform" aria-hidden="true">
+                  <span class="played" style="height:55%"></span><span class="played" style="height:80%"></span>
+                  <span class="played" style="height:68%"></span><span class="played" style="height:92%"></span>
+                  <span style="height:50%"></span><span style="height:76%"></span>
+                  <span style="height:88%"></span><span style="height:64%"></span>
+                  <span style="height:95%"></span><span style="height:48%"></span>
+                  <span style="height:72%"></span><span style="height:84%"></span>
+                  <span style="height:58%"></span><span style="height:90%"></span>
+                  <span style="height:44%"></span><span style="height:70%"></span>
+                  <span style="height:62%"></span><span style="height:82%"></span>
+                  <span style="height:38%"></span><span style="height:54%"></span>
+                </div>
+
+                <audio controls preload="metadata" aria-label="Phát bài Hà Nội Đừng Đông - DAQUIN">
+                  <source src="assets/audio/track-02.wav" type="audio/wav" />
+                  Trình duyệt của bạn không hỗ trợ phát thẻ audio HTML5.
+                </audio>
+
+                <details>
+                  <summary>Thông tin chi tiết &amp; Lời bài hát (Lyrics)</summary>
+                  <div class="details-body">
+                    <dl class="data-list">
+                      <dt>Ca sĩ / Sáng tác</dt><dd>DAQUIN</dd>
+                      <dt>Phát hành</dt><dd>Single — Hà Nội Đừng Đông</dd>
+                      <dt>Thể loại</dt><dd>Indie Pop / Ballad</dd>
+                    </dl>
+                    <div class="lyrics">
+                      [Pre-Chorus]<br />
+                      Gió mưa, chẳng ai đón đưa<br />
+                      Anh cứ thế thì, mình yêu làm gì anh hỡi<br />
+                      Để rồi lắm khi, ngồi đây nghĩ suy<br />
+                      Có ai như mình, người yêu mà vô tình...<br /><br />
+                      [Chorus]<br />
+                      Thế là đông giờ đây đã đến thật rồi<br />
+                      Lạnh buốt đêm Hà Nội<br />
+                      Anh thì chẳng có ở đây<br />
+                      Đành phải ngồi thu bài hát, nói rằng em ghét khi trời lạnh...
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- TRACK 03: TÌNH CHỚP NHOÁNG - SIXTYUPTOWN -->
+            <article class="song" data-genre="rnb" id="song-tinh-chop-nhoang">
+              <div class="song-cover-wrap">
+                <img class="song-image" src="assets/covers/cover-03.svg" alt="Ảnh bìa Tình Chớp Nhoáng - sixtyuptown" loading="lazy" />
+                <span class="track-index">03</span>
+              </div>
+
+              <div class="song-body">
+                <div class="song-header">
+                  <div class="song-title-group">
+                    <span class="play-badge" aria-hidden="true">▶</span>
+                    <div>
+                      <p class="artist">SIXTYUPTOWN, Daisy Le Garçon, Thinh Duong</p>
+                      <h3>Tình Chớp Nhoáng</h3>
+                    </div>
+                  </div>
+                  <div class="song-meta">
+                    <span class="tag">#R&amp;B</span>
+                    <span class="duration">02:58 · 2024</span>
+                  </div>
+                </div>
+
+                <div class="waveform" aria-hidden="true">
+                  <span class="played" style="height:70%"></span><span class="played" style="height:95%"></span>
+                  <span class="played" style="height:82%"></span><span class="played" style="height:60%"></span>
+                  <span class="played" style="height:90%"></span><span class="played" style="height:100%"></span>
+                  <span style="height:75%"></span><span style="height:88%"></span>
+                  <span style="height:65%"></span><span style="height:92%"></span>
+                  <span style="height:80%"></span><span style="height:55%"></span>
+                  <span style="height:96%"></span><span style="height:72%"></span>
+                  <span style="height:84%"></span><span style="height:68%"></span>
+                  <span style="height:90%"></span><span style="height:50%"></span>
+                  <span style="height:78%"></span><span style="height:62%"></span>
+                </div>
+
+                <audio controls preload="metadata" aria-label="Phát bài Tình Chớp Nhoáng - sixtyuptown">
+                  <source src="assets/audio/track-03.wav" type="audio/wav" />
+                  Trình duyệt của bạn không hỗ trợ phát thẻ audio HTML5.
+                </audio>
+
+                <details>
+                  <summary>Thông tin chi tiết &amp; Lời bài hát (Lyrics)</summary>
+                  <div class="details-body">
+                    <dl class="data-list">
+                      <dt>Nghệ sĩ</dt><dd>SIXTYUPTOWN ft. Daisy Le Garçon, Thinh Duong</dd>
+                      <dt>Phát hành</dt><dd>SIXTYUPTOWN Collective</dd>
+                      <dt>Thể loại</dt><dd>Alternative R&amp;B / Hip-Hop</dd>
+                    </dl>
+                    <div class="lyrics">
+                      [Hook / Chorus]<br />
+                      Nụ cười xua tan, nhìn dòng người đi ngang<br />
+                      Mình cũng muốn coi baby là tình chớp nhoáng, nhưng nàng quá đáng<br />
+                      Vậy nàng cứ bước đi, và chẳng có nghĩ suy...
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- TRACK 04: CHẲNG GIỐNG GIÁNG SINH - LU FT. WILLISTIC -->
+            <article class="song" data-genre="pop" id="song-chang-giong-giang-sinh">
+              <div class="song-cover-wrap">
+                <img class="song-image" src="assets/covers/cover-04.svg" alt="Ảnh bìa Chẳng Giống Giáng Sinh - Lu ft. Willistic" loading="lazy" />
+                <span class="track-index">04</span>
+              </div>
+
+              <div class="song-body">
+                <div class="song-header">
+                  <div class="song-title-group">
+                    <span class="play-badge" aria-hidden="true">▶</span>
+                    <div>
+                      <p class="artist">Lu ft. Willistic &amp; Datfitzx</p>
+                      <h3>Chẳng Giống Giáng Sinh</h3>
+                    </div>
+                  </div>
+                  <div class="song-meta">
+                    <span class="tag">#Pop</span>
+                    <span class="duration">03:50 · 2022</span>
+                  </div>
+                </div>
+
+                <div class="waveform" aria-hidden="true">
+                  <span class="played" style="height:45%"></span><span class="played" style="height:68%"></span>
+                  <span class="played" style="height:84%"></span><span style="height:52%"></span>
+                  <span style="height:76%"></span><span style="height:92%"></span>
+                  <span style="height:60%"></span><span style="height:80%"></span>
+                  <span style="height:48%"></span><span style="height:86%"></span>
+                  <span style="height:70%"></span><span style="height:94%"></span>
+                  <span style="height:58%"></span><span style="height:74%"></span>
+                  <span style="height:66%"></span><span style="height:88%"></span>
+                  <span style="height:40%"></span><span style="height:62%"></span>
+                  <span style="height:72%"></span><span style="height:50%"></span>
+                </div>
+
+                <audio controls preload="metadata" aria-label="Phát bài Chẳng Giống Giáng Sinh">
+                  <source src="assets/audio/track-04.wav" type="audio/wav" />
+                  Trình duyệt của bạn không hỗ trợ phát thẻ audio HTML5.
+                </audio>
+
+                <details>
+                  <summary>Thông tin chi tiết &amp; Lời bài hát (Lyrics)</summary>
+                  <div class="details-body">
+                    <dl class="data-list">
+                      <dt>Ca sĩ / Nghệ sĩ</dt><dd>Lu, Willistic, Datfitzx</dd>
+                      <dt>Phát hành</dt><dd>Winter Indie Pop Single</dd>
+                      <dt>Thể loại</dt><dd>V-Pop / Indie Pop</dd>
+                    </dl>
+                    <div class="lyrics">
+                      [Verse 1]<br />
+                      Phố lên đèn, soi màn mưa rơi nhẹ lướt bên thềm<br />
+                      Đông về khắp nơi, mà thiếu hơi ấm ở bên em<br />
+                      Vòng tay ấp iu dịu dàng, giọng ai nói yêu dịu êm...<br /><br />
+                      [Chorus]<br />
+                      Vào đêm Giáng Sinh, yeah-eh-yeah-eh<br />
+                      Vương vấn nơi mưa hôn thật mềm, say ngất theo nốt nhạc em thả trôi êm<br />
+                      Vào đêm Giáng Sinh, yeah-eh-yeah, nếu em thiếu anh cạnh bên<br />
+                      Giáng Sinh chẳng giống Giáng Sinh, chỉ có em một mình...
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- TRACK 05: ĐỂ DÀNH CHO EM - DANGRANGTO -->
+            <article class="song" data-genre="rnb" id="song-de-danh-cho-em">
+              <div class="song-cover-wrap">
+                <img class="song-image" src="assets/covers/cover-05.svg" alt="Ảnh bìa Để Dành Cho Em - Dangrangto" loading="lazy" />
+                <span class="track-index">05</span>
+              </div>
+
+              <div class="song-body">
+                <div class="song-header">
+                  <div class="song-title-group">
+                    <span class="play-badge" aria-hidden="true">▶</span>
+                    <div>
+                      <p class="artist">Dangrangto (ft. DONAL)</p>
+                      <h3>Để Dành Cho Em</h3>
+                    </div>
+                  </div>
+                  <div class="song-meta">
+                    <span class="tag">#R&amp;B</span>
+                    <span class="duration">03:15 · 2026</span>
+                  </div>
+                </div>
+
+                <div class="waveform" aria-hidden="true">
+                  <span class="played" style="height:60%"></span><span class="played" style="height:82%"></span>
+                  <span class="played" style="height:72%"></span><span class="played" style="height:88%"></span>
+                  <span class="played" style="height:54%"></span><span style="height:78%"></span>
+                  <span style="height:92%"></span><span style="height:66%"></span>
+                  <span style="height:84%"></span><span style="height:50%"></span>
+                  <span style="height:74%"></span><span style="height:90%"></span>
+                  <span style="height:62%"></span><span style="height:80%"></span>
+                  <span style="height:46%"></span><span style="height:70%"></span>
+                  <span style="height:86%"></span><span style="height:58%"></span>
+                  <span style="height:68%"></span><span style="height:44%"></span>
+                </div>
+
+                <audio controls preload="metadata" aria-label="Phát bài Để Dành Cho Em - Dangrangto">
+                  <source src="assets/audio/track-05.wav" type="audio/wav" />
+                  Trình duyệt của bạn không hỗ trợ phát thẻ audio HTML5.
+                </audio>
+
+                <details>
+                  <summary>Thông tin chi tiết &amp; Lời bài hát (Lyrics)</summary>
+                  <div class="details-body">
+                    <dl class="data-list">
+                      <dt>Nghệ sĩ</dt><dd>Dangrangto, DONAL</dd>
+                      <dt>Phát hành</dt><dd>Higher Dimension</dd>
+                      <dt>Thể loại</dt><dd>Melodic R&amp;B / Hip-Hop Soul</dd>
+                    </dl>
+                    <div class="lyrics">
+                      [Verse 1]<br />
+                      Mùa đông ghé tới, lá vàng rơi đầy rồi<br />
+                      Lại bay vèo vội lướt qua anh như những cuộc tình chóng vánh<br />
+                      Ngồi sau xe anh và đừng né tránh, tình yêu ở đấy đó<br />
+                      Nên anh mong là em sẽ thấy nó...<br /><br />
+                      [Chorus]<br />
+                      À hóa ra em đây rồi, người chở che con tim chỉ sợ đánh mất<br />
+                      Bước ra từ trong những giấc mơ rồi lại hằn vào trí nhớ đến bao giờ<br />
+                      Chơi bời chán chưa anh muốn đi đường dài? Đứng đây ngóng em đón anh về tương lai<br />
+                      Đều là để dành cho em, để dành cho em...
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- CỘT PHẢI CỐ ĐỊNH: HÀNG ĐỢI PLAYLIST -->
+        <aside class="stream-sidebar" id="playlist" aria-label="Danh sách phát nhanh và thông tin">
+          <div class="sidebar-card">
+            <div class="sidebar-card-head">
+              <h3>Hàng đợi phát nhanh (Queue)</h3>
+              <span>05 tracks</span>
+            </div>
+            <p class="sidebar-note">Nhấp vào bài hát để nhảy nhanh tới vị trí trình phát tương ứng.</p>
+
+            <div class="playlist-list">
+              <a class="playlist-item" href="#song-ai-ngoai-anh">
+                <img src="assets/covers/cover-01.svg" alt="" />
+                <span class="playlist-info">
+                  <strong>01. Ai Ngoài Anh</strong>
+                  <small>VSTRA · #R&amp;B</small>
+                </span>
+                <span class="playlist-dur">03:24</span>
+              </a>
+
+              <a class="playlist-item" href="#song-ha-noi-dung-dong">
+                <img src="assets/covers/cover-02.svg" alt="" />
+                <span class="playlist-info">
+                  <strong>02. Hà Nội Đừng Đông</strong>
+                  <small>DAQUIN · #Pop</small>
+                </span>
+                <span class="playlist-dur">03:42</span>
+              </a>
+
+              <a class="playlist-item" href="#song-tinh-chop-nhoang">
+                <img src="assets/covers/cover-03.svg" alt="" />
+                <span class="playlist-info">
+                  <strong>03. Tình Chớp Nhoáng</strong>
+                  <small>sixtyuptown · #R&amp;B</small>
+                </span>
+                <span class="playlist-dur">02:58</span>
+              </a>
+
+              <a class="playlist-item" href="#song-chang-giong-giang-sinh">
+                <img src="assets/covers/cover-04.svg" alt="" />
+                <span class="playlist-info">
+                  <strong>04. Chẳng Giống Giáng Sinh</strong>
+                  <small>Lu ft. Willistic · #Pop</small>
+                </span>
+                <span class="playlist-dur">03:50</span>
+              </a>
+
+              <a class="playlist-item" href="#song-de-danh-cho-em">
+                <img src="assets/covers/cover-05.svg" alt="" />
+                <span class="playlist-info">
+                  <strong>05. Để Dành Cho Em</strong>
+                  <small>Dangrangto · #R&amp;B</small>
+                </span>
+                <span class="playlist-dur">03:15</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="sidebar-card sidebar-promo">
+            <h4>Danh mục R&amp;B &amp; Pop</h4>
+            <p>
+              Toàn bộ 05 bản nhạc được phân nhóm theo 2 thẻ thể loại chính <strong>#R&amp;B</strong> và <strong>#Pop</strong>, hỗ trợ nghe thử trực tiếp bằng HTML5 Audio.
+            </p>
+            <a class="btn btn-outline-full" href="#add-song">Đề xuất thêm Track mới →</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- BIỂU MẪU THÊM TRACK MỚI -->
+      <section class="add-section" id="add-song" aria-label="Biểu mẫu thêm bài hát mới">
+        <div class="add-intro">
+          <span class="tag tag-orange">WAVECLOUD UPLOAD STUDIO</span>
+          <h2>Thêm Track R&amp;B / Pop mới vào thư viện</h2>
+          <p>
+            Điền đầy đủ thông tin metadata cho bản thu của bạn. Sau khi nhấn xác nhận, hệ thống sẽ điều hướng sang trang thông báo tiếp nhận (mô phỏng Client-side, chưa lưu vào cơ sở dữ liệu).
+          </p>
+        </div>
+
+        <form class="upload-form" action="form-result.html" method="get">
+          <div class="form-grid">
+            <div class="field">
+              <label for="songname">Tên bài hát (Track Title) <span class="required">*</span></label>
+              <input type="text" id="songname" name="songname" minlength="2" maxlength="90" placeholder="Ví dụ: Ai Ngoài Anh" required />
+            </div>
+
+            <div class="field">
+              <label for="singer">Nghệ sĩ / Ca sĩ <span class="required">*</span></label>
+              <input type="text" id="singer" name="singer" minlength="2" maxlength="80" placeholder="Ví dụ: VSTRA, DAQUIN..." required />
+            </div>
+
+            <div class="field">
+              <label for="album">Tên Album / EP</label>
+              <input type="text" id="album" name="album" maxlength="80" placeholder="Ví dụ: R&amp;B Việt Tuyển Chọn" />
+            </div>
+
+            <div class="field">
+              <label for="genre-select">Thể loại âm nhạc <span class="required">*</span></label>
+              <select id="genre-select" name="genre" required>
+                <option value="">-- Chọn thẻ thể loại --</option>
+                <option value="rnb">R&amp;B (Contemporary / Melodic R&amp;B)</option>
+                <option value="pop">Pop (V-Pop / Indie Pop)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="release-date">Ngày phát hành</label>
+              <input type="date" id="release-date" name="release-date" />
+            </div>
+
+            <div class="field">
+              <label for="audio-file">Chọn tệp âm thanh (.wav / .mp3)</label>
+              <input type="file" id="audio-file" name="audio-file" accept="audio/*" />
+            </div>
+
+            <div class="field field-full">
+              <label for="lyrics-input">Lời bài hát (Lyrics)</label>
+              <textarea id="lyrics-input" name="lyrics" rows="4" placeholder="Nhập lời bài hát [Verse], [Chorus]..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-orange">Xác nhận gửi thông tin Track</button>
+            <button type="reset" class="btn btn-ghost">Làm mới biểu mẫu</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p><strong>WaveCloud</strong> — Ứng dụng quản lý âm nhạc R&amp;B &amp; Pop cá nhân hóa từ MelodyBox (WDLab03).</p>
+        <p><a href="#home">Lên đầu trang ↑</a></p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
