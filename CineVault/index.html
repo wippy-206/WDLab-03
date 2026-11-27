@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta name="description" content="CineVault — Ứng dụng quản lý thư viện phim cá nhân, phân loại thể loại và lưu trữ đánh giá điện ảnh." />
+  <title>CineVault — Quản lý Thư viện Phim Cá nhân</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Bộ lọc thể loại thuần CSS (Zero-JS Filter) -->
+  <input class="sr-radio" type="radio" name="movie-filter" id="cat-all" checked />
+  <input class="sr-radio" type="radio" name="movie-filter" id="cat-scifi" />
+  <input class="sr-radio" type="radio" name="movie-filter" id="cat-drama" />
+  <input class="sr-radio" type="radio" name="movie-filter" id="cat-animation" />
+  <input class="sr-radio" type="radio" name="movie-filter" id="cat-thriller" />
+
+  <div class="page-shell">
+    <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a class="logo" href="index.html">
+          <span class="logo-icon" aria-hidden="true">🎬</span>
+          <span class="logo-word">Cine<strong>Vault</strong></span>
+        </a>
+
+        <nav class="nav-menu" aria-label="Điều hướng chính">
+          <a class="nav-item active" href="#overview">Tổng quan</a>
+          <a class="nav-item" href="#catalog">Kho phim (08)</a>
+          <a class="nav-item" href="#watchlist-table">Bảng tra cứu</a>
+          <a class="nav-item" href="#add-movie">Thêm phim mẫu</a>
+        </nav>
+
+        <a class="btn btn-gold btn-sm" href="#add-movie">+ Lưu phim mới</a>
+      </div>
+    </header>
+
+    <main class="container" id="overview">
+      <!-- KHU GIỚI THIỆU / HERO OVERVIEW -->
+      <section class="cinema-hero" aria-label="Tổng quan thư viện phim">
+        <div class="hero-copy">
+          <span class="eyebrow">CINEVAULT PERSONAL ARCHIVE · 2026</span>
+          <h1>Lưu giữ từng thước phim đáng nhớ của riêng bạn.</h1>
+          <p>
+            Không gian quản lý danh sách phim đã xem, đang theo dõi và phim muốn xem với hệ thống phân loại theo thể loại, chấm điểm cá nhân và lưu trữ ghi chú cảm nhận trực quan.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#catalog">Khám phá 08 bộ phim</a>
+            <a class="btn btn-outline" href="#watchlist-table">Xem bảng tổng hợp</a>
+          </div>
+        </div>
+
+        <aside class="hero-summary" aria-label="Chỉ số thư viện">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-num">08</span>
+              <span class="kpi-label">Tác phẩm lưu trữ</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">04</span>
+              <span class="kpi-label">Thể loại điện ảnh</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">9.1</span>
+              <span class="kpi-label">Điểm đánh giá TB</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">06</span>
+              <span class="kpi-label">Phim đã hoàn thành</span>
+            </div>
+          </div>
+          <div class="featured-note">
+            <span class="badge-gold">ĐỀ XUẤT TUẦN NÀY</span>
+            <strong>Interstellar (2014) — ★ 9.6 / 10</strong>
+            <small>Đạo diễn Christopher Nolan · Đang xem lại bản IMAX</small>
+          </div>
+        </aside>
+      </section>
+
+      <!-- KHU VỰC BỘ LỌC & LƯỚI POSTER PHIM -->
+      <section class="catalog-section" id="catalog" aria-label="Danh sách phim dạng thẻ poster">
+        <div class="section-head">
+          <div>
+            <h2>Bộ sưu tập Phim (Poster Gallery)</h2>
+            <p class="section-desc">Chọn thẻ thể loại để lọc nhanh danh sách phim hoặc mở rộng từng thẻ để đọc tóm tắt</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Lọc phim theo thể loại">
+            <label for="cat-all">Tất cả (08)</label>
+            <label for="cat-scifi">#Sci-Fi (03)</label>
+            <label for="cat-drama">#Drama (02)</label>
+            <label for="cat-animation">#Animation (02)</label>
+            <label for="cat-thriller">#Thriller (01)</label>
+          </div>
+        </div>
+
+        <div class="movie-grid">
+          <!-- MV-01: Dune: Part Two -->
+          <article class="movie-card" data-genre="scifi" id="movie-dune-part-two">
+            <div class="poster-box">
+              <img class="poster-img" src="assets/posters/poster-01.svg" alt="Poster phim Dune: Part Two (Hành Tinh Cát: Phần Hai)" loading="lazy" />
+              <span class="movie-code">MV-01</span>
+              <span class="rating-pill">★ 9.2 / 10</span>
+              <span class="status-badge status-watched">Đã xem</span>
+            </div>
+
+            <div class="movie-content">
+              <div class="movie-top">
+                <span class="genre-chip">#Sci-Fi</span>
+                <span class="movie-year">2024 · 166 phút</span>
+              </div>
+
+              <h3>Dune: Part Two</h3>
+              <p class="vn-subtitle">Hành Tinh Cát: Phần Hai</p>
+              <p class="director-line">Đạo diễn: <strong>Denis Villeneuve</strong></p>
+
+              <details class="movie-details">
+                <summary>Xem tóm tắt, diễn viên &amp; ghi chú</summary>
+                <div class="details-panel">
+                  <p class="synopsis">Paul Atreides hợp lực cùng Chani và người Fremen trên hành trình báo thù những kẻ đã hủy diệt gia tộc, đồng thời đối mặt với lựa chọn giữa tình yêu và vận mệnh vũ trụ.</p>
+                  <dl class="meta-dl">
+                    <dt>Diễn viên</dt><dd>Timothée Chalamet, Zendaya, Rebecca Ferguson, Javier Bardem</dd>
+                    <dt>Trạng thái</dt><dd>Đã xem</dd>
+                    <dt>Cảm nhận</dt><dd>Hình ảnh sa mạc IMAX choáng ngợp, thiết kế âm thanh của Hans Zimmer tạo cảm giác rung chuyển từng khung hình.</dd>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </article>
+          <!-- MV-02: Oppenheimer -->
+          <article class="movie-card" data-genre="drama" id="movie-oppenheimer">
+            <div class="poster-box">
+              <img class="poster-img" src="assets/posters/poster-02.svg" alt="Poster phim Oppenheimer (Cha Đẻ Bom Nguyên Tử)" loading="lazy" />
+              <span class="movie-code">MV-02</span>
+              <span class="rating-pill">★ 9.0 / 10</span>
+              <span class="status-badge status-watched">Đã xem</span>
+            </div>
+
+            <div class="movie-content">
+              <div class="movie-top">
+                <span class="genre-chip">#Drama</span>
+                <span class="movie-year">2023 · 180 phút</span>
+              </div>
+
+              <h3>Oppenheimer</h3>
+              <p class="vn-subtitle">Cha Đẻ Bom Nguyên Tử</p>
+              <p class="director-line">Đạo diễn: <strong>Christopher Nolan</strong></p>
+
+              <details class="movie-details">
+                <summary>Xem tóm tắt, diễn viên &amp; ghi chú</summary>
+                <div class="details-panel">
+                  <p class="synopsis">Chân dung nhà vật lý lý thuyết J. Robert Oppenheimer và vai trò quyết định của ông trong Dự án Manhattan phát triển vũ khí hạt nhân đầu tiên trong Thế chiến II.</p>
+                  <dl class="meta-dl">
+                    <dt>Diễn viên</dt><dd>Cillian Murphy, Emily Blunt, Matt Damon, Robert Downey Jr.</dd>
+                    <dt>Trạng thái</dt><dd>Đã xem</dd>
+                    <dt>Cảm nhận</dt><dd>Nhịp dựng phim dồn dập như một tác phẩm giật gân tâm lý, diễn xuất đỉnh cao của Cillian Murphy.</dd>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </article>
+          <!-- MV-03: Spider-Man: Across the Spider-Verse -->
+          <article class="movie-card" data-genre="animation" id="movie-spider-verse">
+            <div class="poster-box">
+              <img class="poster-img" src="assets/posters/poster-03.svg" alt="Poster phim Spider-Man: Across the Spider-Verse (Du Hành Vũ Trụ Nhện)" loading="lazy" />
+              <span class="movie-code">MV-03</span>
+              <span class="rating-pill">★ 9.4 / 10</span>
+              <span class="status-badge status-watched">Đã xem</span>
+            </div>
+
+            <div class="movie-content">
+              <div class="movie-top">
+                <span class="genre-chip">#Animation</span>
+                <span class="movie-year">2023 · 140 phút</span>
+              </div>
+
+              <h3>Spider-Man: Across the Spider-Verse</h3>
+              <p class="vn-subtitle">Du Hành Vũ Trụ Nhện</p>
+              <p class="director-line">Đạo diễn: <strong>Joaquim Dos Santos</strong></p>
+
+              <details class="movie-details">
+                <summary>Xem tóm tắt, diễn viên &amp; ghi chú</summary>
+                <div class="details-panel">
+                  <p class="synopsis">Miles Morales bị cuốn vào đa vũ trụ và chạm trán Hội Người Nhện do Miguel O'Hara dẫn dắt, buộc phải tự viết lại định mệnh để cứu những người thân yêu.</p>
+                  <dl class="meta-dl">
+                    <dt>Diễn viên</dt><dd>Shameik Moore, Hailee Steinfeld, Oscar Isaac, Jake Johnson</dd>
+                    <dt>Trạng thái</dt><dd>Đã xem</dd>
+                    <dt>Cảm nhận</dt><dd>Mỗi vũ trụ mang một phong cách hội họa riêng biệt, kết hợp nhạc nền hip-hop/electronic bùng nổ.</dd>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </article>
+          <!-- MV-04: Past Lives -->
+          <article class="movie-card" data-genre="drama" id="movie-past-lives">
+            <div class="poster-box">
+              <img class="poster-img" src="assets/posters/poster-04.svg" alt="Poster phim Past Lives (Muôn Kiếp Nhân Duyên)" loading="lazy" />
+              <span class="movie-code">MV-04</span>
+              <span class="rating-pill">★ 8.7 / 10</span>
+              <span class="status-badge status-watched">Đã xem</span>
+            </div>
+
+            <div class="movie-content">
+              <div class="movie-top">
+                <span class="genre-chip">#Drama</span>
+                <span class="movie-year">2023 · 106 phút</span>
+              </div>
+
+              <h3>Past Lives</h3>
+              <p class="vn-subtitle">Muôn Kiếp Nhân Duyên</p>
+              <p class="director-line">Đạo diễn: <strong>Celine Song</strong></p>
+
+              <details class="movie-details">
+                <summary>Xem tóm tắt, diễn viên &amp; ghi chú</summary>
+                <div class="details-panel">
+                  <p class="synopsis">Nora và Hae Sung — hai người bạn thuở nhỏ ở Seoul bị chia cắt khi gia đình Nora di cư — tái ngộ tại New York sau hai thập kỷ và chiêm nghiệm về khái niệm 'In-Yun' (nhân duyên).</p>
+                  <dl class="meta-dl">
+                    <dt>Diễn viên</dt><dd>Greta Lee, Teo Yoo, John Magaro</dd>
+                    <dt>Trạng thái</dt><dd>Đã xem</dd>
+                    <dt>Cảm nhận</dt><dd>Tinh tế, lặng lẽ nhưng day dứt; trường đoạn chia tay cuối phim là một trong những cảnh đẹp nhất thập kỷ.</dd>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </article>
+          <!-- MV-05: Interstellar -->
+          <article class="movie-card" data-genre="scifi" id="movie-interstellar">
+            <div class="poster-box">
+              <img class="poster-img" src="assets/posters/poster-05.svg" alt="Poster phim Interstellar (Hố Đen Tử Thần)" loading="lazy" />
+              <span class="movie-code">MV-05</span>
+              <span class="rating-pill">★ 9.6 / 10</span>
+              <span class="status-badge status-watching">Đang xem lại</span>
+            </div>
+
+            <div class="movie-content">
+              <div class="movie-top">
+                <span class="genre-chip">#Sci-Fi</span>
+                <span class="movie-year">2014 · 169 phút</span>
+              </div>
+
+              <h3>Interstellar</h3>
+              <p class="vn-subtitle">Hố Đen Tử Thần</p>
+              <p class="director-line">Đạo diễn: <strong>Christopher Nolan</strong></p>
+
+              <details class="movie-details">
+                <summary>Xem tóm tắt, diễn viên &amp; ghi chú</summary>
+                <div class="details-panel">
+                  <p class="synopsis">Khi Trái Đất dần cạn kiệt sự sống, cựu phi hành gia Cooper dẫn đầu phi hành đoàn du hành qua lỗ sâu gần sao Thổ để tìm kiếm hành tinh mới cho nhân loại.</p>
+                  <dl class="meta-dl">
+                    <dt>Diễn viên</dt><dd>Matthew McConaughey, Anne Hathaway, Jessica Chastain</dd>
+                    <dt>Trạng thái</dt><dd>Đang xem lại</dd>
+                    <dt>Cảm nhận</dt><dd>Sự giao thoa hoàn hảo giữa vật lý tương đối rộng và tình cảm gia đình vượt thời gian.</dd>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </article>
+          <!-- MV-06: Suzume -->
+          <article class="movie-card" data-genre="animation" id="movie-suzume">
+            <div class="poster-box">
+              <img class="poster-img" src="assets/posters/poster-06.svg" alt="Poster phim Suzume (Khóa Chặt Cửa Nào Suzume)" loading="lazy" />
+              <span class="movie-code">MV-06</span>
+              <span class="rating-pill">★ 8.4 / 10</span>
+              <span class="status-badge status-watched">Đã xem</span>
+            </div>
+
+            <div class="movie-content">
+              <div class="movie-top">
+                <span class="genre-chip">#Animation</span>
+                <span class="movie-year">2022 · 122 phút</span>
+              </div>
+
+              <h3>Suzume</h3>
+              <p class="vn-subtitle">Khóa Chặt Cửa Nào Suzume</p>
+              <p class="director-line">Đạo diễn: <strong>Makoto Shinkai</strong></p>
+
+              <details class="movie-details">
+                <summary>Xem tóm tắt, diễn viên &amp; ghi chú</summary>
+                <div class="details-panel">
+                  <p class="synopsis">Nữ sinh 17 tuổi Suzume vô tình mở một cánh cửa bí ẩn ở Kyushu, khởi đầu hành trình xuyên Nhật Bản cùng chàng trai Souta để đóng lại các cánh cửa gây ra thiên tai.</p>
+                  <dl class="meta-dl">
+                    <dt>Diễn viên</dt><dd>Nanoka Hara, Hokuto Matsumura, Eri Fukatsu</dd>
+                    <dt>Trạng thái</dt><dd>Đã xem</dd>
+                    <dt>Cảm nhận</dt><dd>Khung hình bầu trời hoàng hôn đặc trưng của Shinkai cùng thông điệp chữa lành hậu động đất.</dd>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </article>
+          <!-- MV-07: Parasite -->
+          <article class="movie-card" data-genre="thriller" id="movie-parasite">
+            <div class="poster-box">
+              <img class="poster-img" src="assets/posters/poster-07.svg" alt="Poster phim Parasite (Ký Sinh Trùng)" loading="lazy" />
+              <span class="movie-code">MV-07</span>
+              <span class="rating-pill">★ 9.3 / 10</span>
+              <span class="status-badge status-watched">Đã xem</span>
+            </div>
+
+            <div class="movie-content">
+              <div class="movie-top">
+                <span class="genre-chip">#Thriller</span>
+                <span class="movie-year">2019 · 132 phút</span>
+              </div>
+
+              <h3>Parasite</h3>
+              <p class="vn-subtitle">Ký Sinh Trùng</p>
+              <p class="director-line">Đạo diễn: <strong>Bong Joon-ho</strong></p>
+
+              <details class="movie-details">
+                <summary>Xem tóm tắt, diễn viên &amp; ghi chú</summary>
+                <div class="details-panel">
+                  <p class="synopsis">Gia đình họ Kim nghèo khó lần lượt thâm nhập vào làm việc cho gia đình thượng lưu họ Park, cho đến khi một bí mật dưới tầng hầm đảo lộn tất cả.</p>
+                  <dl class="meta-dl">
+                    <dt>Diễn viên</dt><dd>Song Kang-ho, Lee Sun-kyun, Cho Yeo-jeong, Choi Woo-shik</dd>
+                    <dt>Trạng thái</dt><dd>Đã xem</dd>
+                    <dt>Cảm nhận</dt><dd>Kịch bản châm biếm phân hóa giàu nghèo sắc bén với cú ngoặt giữa phim hoàn toàn bất ngờ.</dd>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </article>
+          <!-- MV-08: Blade Runner 2049 -->
+          <article class="movie-card" data-genre="scifi" id="movie-blade-runner-2049">
+            <div class="poster-box">
+              <img class="poster-img" src="assets/posters/poster-08.svg" alt="Poster phim Blade Runner 2049 (Tội Phạm Nhân Bản 2049)" loading="lazy" />
+              <span class="movie-code">MV-08</span>
+              <span class="rating-pill">★ 8.9 / 10</span>
+              <span class="status-badge status-plan">Muốn xem</span>
+            </div>
+
+            <div class="movie-content">
+              <div class="movie-top">
+                <span class="genre-chip">#Sci-Fi</span>
+                <span class="movie-year">2017 · 164 phút</span>
+              </div>
+
+              <h3>Blade Runner 2049</h3>
+              <p class="vn-subtitle">Tội Phạm Nhân Bản 2049</p>
+              <p class="director-line">Đạo diễn: <strong>Denis Villeneuve</strong></p>
+
+              <details class="movie-details">
+                <summary>Xem tóm tắt, diễn viên &amp; ghi chú</summary>
+                <div class="details-panel">
+                  <p class="synopsis">Sĩ quan K phát hiện một bí mật bị chôn vùi lâu năm có khả năng đẩy tàn dư xã hội loài người vào hỗn loạn, buộc anh phải truy tìm cựu Blade Runner Rick Deckard.</p>
+                  <dl class="meta-dl">
+                    <dt>Diễn viên</dt><dd>Ryan Gosling, Harrison Ford, Ana de Armas, Sylvia Hoeks</dd>
+                    <dt>Trạng thái</dt><dd>Muốn xem</dd>
+                    <dt>Cảm nhận</dt><dd>Bố cục màu sắc cyberpunk của nhà quay phim Roger Deakins biến mọi khung hình thành tác phẩm nghệ thuật.</dd>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- BẢNG TRA CỨU NHANH DỮ LIỆU -->
+      <section class="table-section" id="watchlist-table" aria-label="Bảng đối chiếu danh mục phim">
+        <div class="section-head">
+          <div>
+            <h2>Bảng Tra Cứu Nhanh (Watchlist Index)</h2>
+            <p class="section-desc">Nhấp vào tên phim để di chuyển tới thẻ poster và phần đánh giá chi tiết tương ứng</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="movie-table">
+            <thead>
+              <tr>
+                <th>Mã phim</th>
+                <th>Tên tác phẩm</th>
+                <th>Thể loại</th>
+                <th>Đạo diễn</th>
+                <th>Thời lượng</th>
+                <th>Đánh giá</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>MV-01</code></td>
+                <td><a class="table-link" href="#movie-dune-part-two"><strong>Dune: Part Two</strong></a></td>
+                <td>#Sci-Fi</td>
+                <td>Denis Villeneuve</td>
+                <td>166 phút</td>
+                <td><span class="gold-score">★ 9.2 / 10</span></td>
+                <td><span class="status-dot status-watched">Đã xem</span></td>
+              </tr>
+              <tr>
+                <td><code>MV-02</code></td>
+                <td><a class="table-link" href="#movie-oppenheimer"><strong>Oppenheimer</strong></a></td>
+                <td>#Drama</td>
+                <td>Christopher Nolan</td>
+                <td>180 phút</td>
+                <td><span class="gold-score">★ 9.0 / 10</span></td>
+                <td><span class="status-dot status-watched">Đã xem</span></td>
+              </tr>
+              <tr>
+                <td><code>MV-03</code></td>
+                <td><a class="table-link" href="#movie-spider-verse"><strong>Spider-Man: Across the Spider-Verse</strong></a></td>
+                <td>#Animation</td>
+                <td>Joaquim Dos Santos</td>
+                <td>140 phút</td>
+                <td><span class="gold-score">★ 9.4 / 10</span></td>
+                <td><span class="status-dot status-watched">Đã xem</span></td>
+              </tr>
+              <tr>
+                <td><code>MV-04</code></td>
+                <td><a class="table-link" href="#movie-past-lives"><strong>Past Lives</strong></a></td>
+                <td>#Drama</td>
+                <td>Celine Song</td>
+                <td>106 phút</td>
+                <td><span class="gold-score">★ 8.7 / 10</span></td>
+                <td><span class="status-dot status-watched">Đã xem</span></td>
+              </tr>
+              <tr>
+                <td><code>MV-05</code></td>
+                <td><a class="table-link" href="#movie-interstellar"><strong>Interstellar</strong></a></td>
+                <td>#Sci-Fi</td>
+                <td>Christopher Nolan</td>
+                <td>169 phút</td>
+                <td><span class="gold-score">★ 9.6 / 10</span></td>
+                <td><span class="status-dot status-watching">Đang xem lại</span></td>
+              </tr>
+              <tr>
+                <td><code>MV-06</code></td>
+                <td><a class="table-link" href="#movie-suzume"><strong>Suzume</strong></a></td>
+                <td>#Animation</td>
+                <td>Makoto Shinkai</td>
+                <td>122 phút</td>
+                <td><span class="gold-score">★ 8.4 / 10</span></td>
+                <td><span class="status-dot status-watched">Đã xem</span></td>
+              </tr>
+              <tr>
+                <td><code>MV-07</code></td>
+                <td><a class="table-link" href="#movie-parasite"><strong>Parasite</strong></a></td>
+                <td>#Thriller</td>
+                <td>Bong Joon-ho</td>
+                <td>132 phút</td>
+                <td><span class="gold-score">★ 9.3 / 10</span></td>
+                <td><span class="status-dot status-watched">Đã xem</span></td>
+              </tr>
+              <tr>
+                <td><code>MV-08</code></td>
+                <td><a class="table-link" href="#movie-blade-runner-2049"><strong>Blade Runner 2049</strong></a></td>
+                <td>#Sci-Fi</td>
+                <td>Denis Villeneuve</td>
+                <td>164 phút</td>
+                <td><span class="gold-score">★ 8.9 / 10</span></td>
+                <td><span class="status-dot status-plan">Muốn xem</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FORM NHẬP PHIM MỚI (CÓ VALIDATION HTML5) -->
+      <section class="form-section" id="add-movie" aria-label="Biểu mẫu thêm phim mới vào thư viện">
+        <div class="form-header">
+          <span class="badge-gold">CINEVAULT ENTRY FORM</span>
+          <h2>Ghi nhận Phim Mới vào Danh sách</h2>
+          <p>
+            Nhập thông tin tác phẩm bạn vừa xem hoặc muốn lưu vào danh sách chờ. Hệ thống kiểm tra hợp lệ bằng HTML5 và chuyển sang trang xác nhận (mô phỏng giao diện tĩnh).
+          </p>
+        </div>
+
+        <form class="movie-form" action="form-result.html" method="get">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="movie-title">Tên phim (Gốc hoặc Tiếng Việt) <span class="req">*</span></label>
+              <input type="text" id="movie-title" name="title" minlength="2" maxlength="100" placeholder="Ví dụ: Arrival (2016)" required />
+            </div>
+
+            <div class="form-group">
+              <label for="movie-director">Đạo diễn <span class="req">*</span></label>
+              <input type="text" id="movie-director" name="director" minlength="2" maxlength="80" placeholder="Ví dụ: Denis Villeneuve" required />
+            </div>
+
+            <div class="form-group">
+              <label for="movie-genre">Thể loại chính <span class="req">*</span></label>
+              <select id="movie-genre" name="genre" required>
+                <option value="">-- Chọn thể loại --</option>
+                <option value="Sci-Fi">Sci-Fi (Khoa học viễn tưởng)</option>
+                <option value="Drama">Drama (Chính kịch / Tâm lý)</option>
+                <option value="Animation">Animation (Hoạt hình)</option>
+                <option value="Thriller">Thriller (Giật gân / Trinh thám)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="movie-status">Trạng thái theo dõi <span class="req">*</span></label>
+              <select id="movie-status" name="status" required>
+                <option value="Đã xem">Đã xem</option>
+                <option value="Đang xem">Đang xem</option>
+                <option value="Muốn xem">Muốn xem (Watchlist)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="movie-year">Năm phát hành <span class="req">*</span></label>
+              <input type="number" id="movie-year" name="year" min="1900" max="2030" placeholder="2024" required />
+            </div>
+
+            <div class="form-group">
+              <label for="movie-rating">Điểm đánh giá cá nhân (1.0 – 10.0)</label>
+              <input type="number" id="movie-rating" name="rating" min="1" max="10" step="0.1" placeholder="8.5" />
+            </div>
+
+            <div class="form-group form-full">
+              <label for="movie-review">Ghi chú cảm nhận / Trích dẫn ấn tượng</label>
+              <textarea id="movie-review" name="review" rows="3" placeholder="Viết vài dòng cảm nhận về kịch bản, diễn xuất hoặc âm nhạc của bộ phim..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-gold">Lưu thông tin phim</button>
+            <button type="reset" class="btn btn-outline">Xóa dữ liệu nhập</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p><strong>CineVault</strong> — Ứng dụng quản lý thư viện phim cá nhân (WDLab03 — Phần 2).</p>
+        <p><a href="#overview">Quay về đầu trang ↑</a></p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
